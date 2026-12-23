@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>MANUELFLIX | Admin Dashboard</title>
+<style>
+:root{--bg:#090909;--panel:#161616;--red:#e50914;--text:#f7f7f7;--muted:#aaa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{padding:18px 6%;border-bottom:1px solid #292929;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px}.logo span{color:var(--red)}
+a{color:#ff626a;text-decoration:none}.wrap{max-width:1050px;margin:35px auto;padding:0 5%}
+h1{font-size:34px;margin-bottom:8px}.muted{color:var(--muted);line-height:1.5}
+.notice{background:#241b0c;border:1px solid #74551d;color:#f2d49b;padding:14px;border-radius:9px;line-height:1.5;margin:22px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:var(--panel);border:1px solid #292929;border-radius:12px;padding:22px}
+label{display:block;font-size:13px;color:#ccc;margin:13px 0 6px}input,select,textarea{width:100%;padding:12px;background:#090909;border:1px solid #393939;border-radius:7px;color:white;font:inherit}textarea{min-height:85px;resize:vertical}
+button,.btn{display:inline-block;border:0;border-radius:7px;padding:11px 15px;background:var(--red);color:white;font-weight:bold;cursor:pointer;margin-top:14px}
+.secondary{background:#333}.entry{padding:13px 0;border-bottom:1px solid #333;display:flex;justify-content:space-between;gap:12px;align-items:center}.entry strong{display:block}.entry small{color:var(--muted)}.entry button{margin:0;background:#383838;padding:8px 10px}
+.stats{display:flex;gap:12px;margin:20px 0}.stat{background:var(--panel);border:1px solid #292929;border-radius:10px;padding:15px;flex:1}.stat strong{display:block;font-size:24px;margin-bottom:5px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.stats{flex-wrap:wrap}.stat{min-width:40%}header{padding:15px 5%}}
+</style>
+</head>
+<body>
+<header><div class="logo">MANUEL<span>FLIX</span> <small style="font-size:11px;color:#aaa">ADMIN</small></div><a href="index.html">← Back to website</a></header>
+<main class="wrap">
+<div class="eyebrow" style="color:#ff626a;font-weight:bold;letter-spacing:2px;font-size:12px">CONTENT MANAGEMENT</div>
+<h1>Admin Dashboard</h1>
+<p class="muted">Manage additional movie and music discovery listings for this browser prototype.</p>
+<div class="notice"><strong>Prototype notice:</strong> This dashboard has no secure sign-in and saves data only in this browser. Anyone who opens it on this device can edit these listings. Do not enter passwords, private information or confidential data. We will connect secure administrator authentication and a shared database before launch.</div>
+<div class="stats"><div class="stat"><strong id="total-count">0</strong><span class="muted">Custom listings</span></div><div class="stat"><strong id="movie-count">0</strong><span class="muted">Movies & series</span></div><div class="stat"><strong id="music-count">0</strong><span class="muted">Music listings</span></div></div>
+<div class="grid">
+<section class="panel">
+<h2>Add a listing</h2>
+<form id="content-form">
+<label for="kind">Category</label><select id="kind" required><option value="movie">Movie / Series</option><option value="music">Music / Artist</option></select>
+<label for="title">Title or artist name</label><input id="title" maxlength="70" required placeholder="e.g. Nairobi Half Life">
+<label for="genre">Genre / category</label><input id="genre" maxlength="50" placeholder="e.g. Kenyan drama">
+<label for="description">Description</label><textarea id="description" maxlength="220" required placeholder="A short description"></textarea>
+<label for="url">Official website or listening link (optional)</label><input id="url" type="url" placeholder="https://...">
+<button type="submit">Add listing</button><p id="message" class="muted" aria-live="polite"></p>
+</form>
+</section>
+<section class="panel">
+<h2>Your custom listings</h2><p class="muted">These appear in the matching Movies or Music section on this browser.</p>
+<div id="entries"></div>
+</section>
+</div>
+</main>
+<script>
+const KEY='manuelflix-custom-content-v1';
+const getItems=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}};
+const safe=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function render(){const a=getItems();document.getElementById('total-count').textContent=a.length;document.getElementById('movie-count').textContent=a.filter(x=>x.kind==='movie').length;document.getElementById('music-count').textContent=a.filter(x=>x.kind==='music').length;document.getElementById('entries').innerHTML=a.length?a.map((x,i)=>'<div class="entry"><div><strong>'+safe(x.title)+'</strong><small>'+safe(x.kind)+' · '+safe(x.genre||'General')+'</small></div><button type="button" data-delete="'+i+'">Remove</button></div>').join(''):'<p class="muted">No custom listings yet.</p>'}
+document.getElementById('content-form').addEventListener('submit',e=>{e.preventDefault();const kind=document.getElementById('kind').value,title=document.getElementById('title').value.trim(),genre=document.getElementById('genre').value.trim(),description=document.getElementById('description').value.trim(),raw=document.getElementById('url').value.trim();let url='';if(raw){try{const parsed=new URL(raw);if(!['http:','https:'].includes(parsed.protocol))throw Error();url=parsed.href}catch(_){document.getElementById('message').textContent='Please enter a valid http or https link.';return}}const a=getItems();a.push({id:Date.now().toString(),kind,title,genre,description,url});localStorage.setItem(KEY,JSON.stringify(a));e.target.reset();document.getElementById('message').textContent='Listing added on this browser.';render()});
+document.getElementById('entries').addEventListener('click',e=>{const b=e.target.closest('[data-delete]');if(!b)return;const a=getItems();a.splice(Number(b.dataset.delete),1);localStorage.setItem(KEY,JSON.stringify(a));render()});render();
+</script>
+</body></html>
