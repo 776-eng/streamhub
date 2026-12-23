@@ -72,22 +72,7 @@ create trigger on_auth_user_created
   after insert on auth.users
   for each row execute procedure public.handle_new_user();
 
-create or replace function public.is_man uelflix_admin()
-returns boolean
-language sql
-stable
-security definer
-set search_path = ''
-as $$
-  select exists (
-    select 1 from public.admin_roles
-    where user_id = (select auth.uid()) and role = 'admin'
-  );
-$$;
-
--- Correct the function name in a migration-safe way.
-drop function if exists public.is_man uelflix_admin();
-create or replace function public.is_man uelflix_admin()
+create or replace function public.is_admin()
 returns boolean
 language sql
 stable
@@ -117,22 +102,22 @@ create policy "Users update own profile" on public.profiles
 -- Admin-role table: only an administrator can inspect role assignments.
 drop policy if exists "Admins read admin roles" on public.admin_roles;
 create policy "Admins read admin roles" on public.admin_roles
-  for select to authenticated using (public.is_man uelflix_admin());
+  for select to authenticated using (public.is_admin());
 
 -- Published catalogue is public; only admins can manage it.
 drop policy if exists "Anyone reads published content" on public.content;
 create policy "Anyone reads published content" on public.content
-  for select to anon, authenticated using (is_published or public.is_man uelflix_admin());
+  for select to anon, authenticated using (is_published or public.is_admin());
 drop policy if exists "Admins insert content" on public.content;
 create policy "Admins insert content" on public.content
-  for insert to authenticated with check (public.is_man uelflix_admin());
+  for insert to authenticated with check (public.is_admin());
 drop policy if exists "Admins update content" on public.content;
 create policy "Admins update content" on public.content
-  for update to authenticated using (public.is_man uelflix_admin())
-  with check (public.is_man uelflix_admin());
+  for update to authenticated using (public.is_admin())
+  with check (public.is_admin());
 drop policy if exists "Admins delete content" on public.content;
 create policy "Admins delete content" on public.content
-  for delete to authenticated using (public.is_man uelflix_admin());
+  for delete to authenticated using (public.is_admin());
 
 -- Members can manage only their own favourites.
 drop policy if exists "Users read own favourites" on public.favourites;
