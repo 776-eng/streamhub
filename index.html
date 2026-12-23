@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090909">
-<title>STREAMHUB — Entertainment, all in one place</title>
+<title>MANUELFLIX — Entertainment, all in one place</title>
 <style>
 :root{--bg:#090909;--panel:#151515;--muted:#aaa;--red:#e50914;--white:#f7f7f7}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif}
@@ -28,11 +28,11 @@ footer{border-top:1px solid #252525;color:#777;text-align:center;padding:28px 6%
 </style>
 </head>
 <body>
-<header><div class="logo">STREAM<span>HUB</span></div><nav id="desktop-nav"><button class="active" data-page="home">Home</button><button data-page="movies">Movies</button><button data-page="football">Football</button><button data-page="music">Music</button></nav><input id="global-search" class="header-search" type="search" placeholder="Search STREAMHUB..." aria-label="Search STREAMHUB" autocomplete="off"><button class="avatar" aria-label="Profile" data-page="profile">S</button></header>
+<header><div class="logo">STREAM<span>HUB</span></div><nav id="desktop-nav"><button class="active" data-page="home">Home</button><button data-page="movies">Movies</button><button data-page="football">Football</button><button data-page="music">Music</button></nav><input id="global-search" class="header-search" type="search" placeholder="Search MANUELFLIX..." aria-label="Search MANUELFLIX" autocomplete="off"><button class="avatar" aria-label="Profile" data-page="profile">S</button></header>
 <main>
 <section class="page active" id="home">
 <div class="hero"><div class="hero-copy"><div class="eyebrow">Your entertainment destination</div><h1>One hub.<br>Every vibe.</h1><p>Discover movies, follow football, and find your next favourite sound — all from one place.</p><div class="actions"><button class="primary" data-page="movies">Explore movies</button><button class="secondary" data-page="football">Football hub</button></div></div></div>
-<div class="section-head"><h2>Explore STREAMHUB</h2><small>Choose your experience</small></div>
+<div class="section-head"><h2>Explore MANUELFLIX</h2><small>Choose your experience</small></div>
 <div class="cards">
 <article class="card" data-page="movies"><div class="poster" style="background-image:url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=700&q=80')"><span class="tag">WATCH</span></div><div class="card-info"><strong>Movies & Series</strong><small>Discover what to watch</small></div></article>
 <article class="card" data-page="football"><div class="poster" style="background-image:url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=700&q=80')"><span class="tag">FOLLOW</span></div><div class="card-info"><strong>Football</strong><small>Fixtures, scores & news</small></div></article>
@@ -40,13 +40,13 @@ footer{border-top:1px solid #252525;color:#777;text-align:center;padding:28px 6%
 <article class="card" data-page="profile"><div class="poster" style="background-image:url('https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=700&q=80')"><span class="tag">YOU</span></div><div class="card-info"><strong>Your profile</strong><small>Personalise your hub</small></div></article>
 </div>
 </section>
-<section class="page" id="movies"><div class="page-intro"><div class="eyebrow">The big screen experience</div><h1>Movies & Series</h1><p>Find something worth watching.</p><input class="search" placeholder="Search movies and series..." aria-label="Search movies"></div><div class="empty">Your movie catalogue will appear here. We’ll connect authorised streaming providers and official trailers in the next build. STREAMHUB will not host copyrighted films without permission.</div></section>
+<section class="page" id="movies"><div class="page-intro"><div class="eyebrow">The big screen experience</div><h1>Movies & Series</h1><p>Find something worth watching.</p><input class="search" placeholder="Search movies and series..." aria-label="Search movies"></div><div class="empty">Your movie catalogue will appear here. We’ll connect authorised streaming providers and official trailers in the next build. MANUELFLIX will not host copyrighted films without permission.</div></section>
 <section class="page" id="football"><div class="page-intro"><div class="eyebrow">The beautiful game</div><h1>Football Hub</h1><p>Keep up with the teams and competitions you love.</p></div><div class="feature-grid"><div class="feature"><h3>Fixtures</h3><p>Upcoming matches and kick-off information.</p></div><div class="feature"><h3>Live scores</h3><p>Follow match progress and results.</p></div><div class="feature"><h3>Watch legally</h3><p>Find official broadcasters and authorised live-stream options in your region.</p></div></div></section>
 <section class="page" id="music"><div class="page-intro"><div class="eyebrow">Find your rhythm</div><h1>Music</h1><p>Explore artists, albums and playlists.</p><input class="search" placeholder="Search artists and songs..." aria-label="Search music"></div><div class="empty">Your music discovery space is ready. Next, we’ll connect licensed music services and official artist releases.</div></section>
-<section class="page" id="profile"><div class="page-intro"><div class="eyebrow">Your space</div><h1>Profile</h1><p>Your STREAMHUB experience, your way.</p></div><div class="empty">Account registration, sign-in, saved favourites and preferences will be added when we connect the app to its secure backend.</div></section>
+<section class="page" id="profile"><div class="page-intro"><div class="eyebrow">Your space</div><h1>Profile</h1><p>Your MANUELFLIX experience, your way.</p></div><div class="empty">Account registration, sign-in, saved favourites and preferences will be added when we connect the app to its secure backend.</div></section>
 </main>
 <div class="mobile-nav"><button class="active" data-page="home">⌂<br>Home</button><button data-page="movies">▣<br>Movies</button><button data-page="football">⚽<br>Football</button><button data-page="music">♫<br>Music</button><button data-page="profile">●<br>Profile</button></div>
-<footer>© 2026 STREAMHUB · Discover entertainment responsibly.</footer>
+<footer>© 2026 MANUELFLIX · Discover entertainment responsibly.</footer>
 <script>
 function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===name));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));window.scrollTo({top:0,behavior:'smooth'});}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-page]');if(el){showPage(el.dataset.page);document.getElementById('search-results').hidden=true;}});
@@ -55,7 +55,7 @@ const searchItems=[
  {title:'Football Hub',page:'football',detail:'Fixtures, scores, teams and competitions',terms:'soccer match live score premier league champions league'},
  {title:'Music',page:'music',detail:'Discover artists, albums and playlists',terms:'songs audio albums artists playlist listen'},
  {title:'Your Profile',page:'profile',detail:'Account, favourites and preferences',terms:'account sign in saved favourites settings'},
- {title:'Explore STREAMHUB',page:'home',detail:'Return to the home page',terms:'home discover entertainment'}
+ {title:'Explore MANUELFLIX',page:'home',detail:'Return to the home page',terms:'home discover entertainment'}
 ];
 const searchInput=document.getElementById('global-search');
 const resultsBox=document.getElementById('search-results');
